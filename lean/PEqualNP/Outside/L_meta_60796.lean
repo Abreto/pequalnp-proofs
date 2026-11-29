@@ -3993,9 +3993,43 @@ lemma onRows (D : Circuit) (fan : FanInTwo D)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+lemma proj_1 : Imp [] 1 8 :=
+  imp_okE (e := (1,8)) (E := []) (Q := []) (Or.inl rfl) (by decide +kernel) (by simp)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma proj_2 : Imp [] 2 8 :=
+  imp_okE (e := (2,8)) (E := []) (Q := []) (Or.inl rfl) (by decide +kernel) (by simp)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma proj_4 : Imp [] 4 9 :=
+  imp_okE (e := (4,9)) (E := []) (Q := []) (Or.inl rfl) (by decide +kernel) (by simp)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma proj_8 : Imp [] 8 7 :=
+  imp_okE (e := (8,7)) (E := []) (Q := []) (Or.inl rfl) (by decide +kernel) (by simp)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma proj_16 : Imp [] 16 8 :=
+  imp_okE (e := (16,8)) (E := []) (Q := []) (Or.inl rfl) (by decide +kernel) (by simp)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma proj_32 : Imp [] 32 8 :=
+  imp_okE (e := (32,8)) (E := []) (Q := []) (Or.inl rfl) (by decide +kernel) (by simp)
+def projections : List (ℕ × ℕ) := [(1, 8), (2, 8), (4, 9), (8, 7), (16, 8), (32, 8)]
+lemma projection_bounds : ∀ e ∈ projections, Imp [] e.1 e.2 := by
+  intro e he
+  simp only [projections, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact proj_1
+  · exact proj_2
+  · exact proj_4
+  · exact proj_8
+  · exact proj_16
+  · exact proj_32
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 lemma floor : Imp [] 0 11 :=
-  imp_okE (e := (0, 11)) (E := []) (Q := []) (Or.inl rfl)
-    (by decide +kernel) (by simp)
+  imp_okE (e := (0,11)) (Q := projections) (Or.inl rfl) (by decide +kernel) projection_bounds
 
 end PEqualNP.Outside.L_meta_60796_aux
 
